@@ -1,0 +1,41 @@
+# macOS
+.DS_Store
+._*
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+.claude/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data
+data/raw/**/*
+data/processed/**/*
+data/db/**/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/db/.gitkeep
+
+# Logs & reports
+logs/
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs
+.venv/
+venv/
+env/
