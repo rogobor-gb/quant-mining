@@ -12,18 +12,20 @@
 .env
 .env.*
 !.env.example
+email_config.toml
+!email_config.toml.example
 
-# Data
-data/raw/**/*
-data/processed/**/*
-data/db/**/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/db/.gitkeep
+# Data (licensed / personal — never published)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
 
-# Logs & reports
+# Operational output (personal allocations, run logs)
 logs/
 reports/
+ib_targets/
 
 # Python
 __pycache__/
@@ -34,6 +36,8 @@ __pycache__/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+dist/
+build/
 
 # Virtualenvs
 .venv/
