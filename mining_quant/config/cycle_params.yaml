@@ -1,0 +1,115 @@
+# Commodity Cycle Regime — 2D classifier (level × trend).
+#
+# Spec reference: mining_quantamental_system.md §4 (v2.0).
+#
+# The regime is determined by TWO orthogonal dimensions:
+#
+#   level  = log(spot / mid_cycle_price), bucketed into {low, mid, high}
+#            via terciles of the trailing 15-year distribution.
+#   trend  = EMA_3m[log(P_t) - log(P_{t-6m})], bucketed into
+#            {falling, flat, rising} by sign relative to 0.5 * σ_T
+#            where σ_T is the 10-year stdev of the trend series.
+#
+# Phase assignment (5 phases) follows the 3×3 grid collapse:
+#
+#                 falling     flat        rising
+#         high    downcycle   late_up     late_up
+#         mid     downcycle   mid_up      mid_up
+#         low     trough      trough      early_up
+#
+# Factor weights (alpha, beta, gamma) must sum to 1.0 per phase.
+
+phases:
+
+  trough:
+    label: "Trough"
+    conditions: [["low", "falling"], ["low", "flat"]]
+    alpha: 0.50          # Quality — accumulate survivors
+    beta:  0.35          # Value
+    gamma: 0.15          # Momentum
+    portfolio_stance: "accumulate_survivors"
+    description: >
+      Prices near AISC, capex cuts, distressed balance sheets.
+      Accumulate names with long reserve life, low AISC, strong balance sheet.
+
+  early_upcycle:
+    label: "Early Upcycle"
+    conditions: [["low", "rising"]]
+    alpha: 0.25
+    beta:  0.30
+    gamma: 0.45          # Momentum dominant
+    portfolio_stance: "buy_high_beta"
+    description: >
+      Price recovery begins, inventories drawdown.
+      Buy high-beta, leveraged names; overweight momentum.
+
+  mid_upcycle:
+    label: "Mid Upcycle"
+    conditions: [["mid", "flat"], ["mid", "rising"]]
+    alpha: 0.35
+    beta:  0.30
+    gamma: 0.35
+    portfolio_stance: "quality_fcf"
+    description: >
+      Volume growth, margin expansion, dividend initiations.
+      Rotate to quality FCF generators; balance sheet less critical.
+
+  late_upcycle:
+    label: "Late Upcycle"
+    conditions: [["high", "flat"], ["high", "rising"]]
+    alpha: 0.50
+    beta:  0.20
+    gamma: 0.30
+    portfolio_stance: "reduce_beta"
+    description: >
+      Capex surge, M&A activity, cost inflation.
+      Reduce beta; focus on low-AISC and capital-disciplined names.
+
+  downcycle:
+    label: "Downcycle"
+    conditions: [["mid", "falling"], ["high", "falling"]]
+    alpha: 0.55
+    beta:  0.25
+    gamma: 0.20
+    portfolio_stance: "underweight_hedge"
+    description: >
+      Price decline, oversupply, earnings cuts.
+      Underweight sector; short/hedge high-cost, over-levered names.
+
+# ── Level (price vs mid-cycle) parameters ───────────────────────────────────
+level:
+  lookback_years: 15
+  tercile_low_pctile: 33.3    # L ≤ P33 → "low"
+  tercile_high_pctile: 66.7   # L > P67 → "high"
+
+# ── Trend (smoothed medium-horizon momentum) parameters ─────────────────────
+trend:
+  lookback_months: 6          # return horizon
+  ema_smoothing_months: 3     # EMA smoothing on the return series
+  sigma_lookback_years: 10    # σ_T window
+  flat_band_multiplier: 0.5   # |T| ≤ 0.5·σ_T → "flat"
+
+# ── Mid-cycle price definition ──────────────────────────────────────────────
+mid_cycle_price:
+  real_median_years: 15       # trailing real-price median
+  aisc_floor_percentile: 75   # max(median, P75(AISC)) as floor
+  cpi_series_id: "CPIAUCSL"   # FRED CPI series for real-price deflation
+
+# ── Portfolio basket used for the single regime classification ──────────────
+# Weighted by USD global market size of each commodity.
+portfolio_basket:
+  copper: 0.45
+  iron_ore: 0.35
+  gold: 0.20
+
+# ── Corroboration signals (NOT used for phase classification) ───────────────
+# These are monitored for early-warning and written into the weekly cycle
+# corroboration report. They are not inputs to the regime classifier — that
+# avoids the v1 double-count of momentum in both cycle and factor scores.
+corroboration:
+  lme_inventory_zscore_window_days: 260
+  pmi_threshold: 50.0
+  pmi_ema_months: 3
+  curve_shape_front: 1
+  curve_shape_back: 6
+  credit_spread_zscore_window_days: 260

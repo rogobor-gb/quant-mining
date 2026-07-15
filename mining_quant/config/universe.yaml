@@ -1,0 +1,292 @@
+# Mining universe — Developed Market names only.
+# Market cap > $500M, ADV > $5M (trailing 60 days).
+#
+# primary_commodity: dominant revenue source
+# secondary_commodities: meaningful exposure (>10% of revenue)
+# etf_memberships: which benchmark ETFs include this name
+# domicile: primary listing country code
+
+universe:
+
+  # ── Copper ──────────────────────────────────────────────────────────────────
+  - ticker: "FCX"
+    name: "Freeport-McMoRan"
+    exchange: "NYSE"
+    primary_commodity: "copper"
+    secondary_commodities: ["gold", "molybdenum"]
+    etf_memberships: ["PICK", "XME", "COPX"]
+    domicile: "US"
+
+  - ticker: "SCCO"
+    name: "Southern Copper"
+    exchange: "NYSE"
+    primary_commodity: "copper"
+    secondary_commodities: ["zinc", "silver", "molybdenum"]
+    etf_memberships: ["PICK", "COPX"]
+    domicile: "US"
+
+  - ticker: "IVN.TO"
+    name: "Ivanhoe Mines"
+    exchange: "TSX"
+    primary_commodity: "copper"
+    secondary_commodities: ["zinc", "platinum"]
+    etf_memberships: ["PICK", "COPX"]
+    domicile: "CA"
+
+  - ticker: "CS.PA"
+    name: "Lundin Mining (EUR listing proxy)"
+    exchange: "EPA"
+    primary_commodity: "copper"
+    secondary_commodities: ["zinc", "nickel"]
+    etf_memberships: []
+    domicile: "SE"
+
+  - ticker: "LUN.TO"
+    name: "Lundin Mining"
+    exchange: "TSX"
+    primary_commodity: "copper"
+    secondary_commodities: ["zinc", "nickel"]
+    etf_memberships: ["PICK"]
+    domicile: "CA"
+
+  - ticker: "TECK-B.TO"
+    name: "Teck Resources"
+    exchange: "TSX"
+    primary_commodity: "copper"
+    secondary_commodities: ["zinc", "coal"]
+    etf_memberships: ["PICK", "XME"]
+    domicile: "CA"
+
+  - ticker: "ERO"
+    name: "Ero Copper"
+    exchange: "NYSE"
+    primary_commodity: "copper"
+    secondary_commodities: ["gold"]
+    etf_memberships: []
+    domicile: "CA"
+
+  # ── Gold ────────────────────────────────────────────────────────────────────
+  - ticker: "NEM"
+    name: "Newmont"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["silver", "copper", "zinc"]
+    etf_memberships: ["PICK", "GDX", "GDXJ"]
+    domicile: "US"
+
+  - ticker: "ABX.TO"
+    name: "Barrick Gold"
+    exchange: "TSX"
+    primary_commodity: "gold"
+    secondary_commodities: ["copper", "silver"]
+    etf_memberships: ["PICK", "GDX"]
+    domicile: "CA"
+
+  - ticker: "GOLD"
+    name: "Barrick Gold (NYSE)"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["copper", "silver"]
+    etf_memberships: ["PICK", "GDX"]
+    domicile: "CA"
+
+  - ticker: "AEM"
+    name: "Agnico Eagle Mines"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["silver", "zinc"]
+    etf_memberships: ["PICK", "GDX", "GDXJ"]
+    domicile: "CA"
+
+  - ticker: "WPM"
+    name: "Wheaton Precious Metals"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["silver", "palladium"]
+    etf_memberships: ["PICK", "GDX"]
+    domicile: "CA"
+    type: "streaming"         # no operational AISC; use separate streaming NAV model
+
+  - ticker: "KGC"
+    name: "Kinross Gold"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["silver"]
+    etf_memberships: ["PICK", "GDX", "GDXJ"]
+    domicile: "CA"
+
+  - ticker: "FNV"
+    name: "Franco-Nevada"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["silver", "oil_gas"]
+    etf_memberships: ["PICK", "GDX"]
+    domicile: "CA"
+    type: "streaming"         # no operational AISC; use separate streaming NAV model
+
+  - ticker: "NST.AX"
+    name: "Northern Star Resources"
+    exchange: "ASX"
+    primary_commodity: "gold"
+    secondary_commodities: []
+    etf_memberships: ["PICK"]
+    domicile: "AU"
+
+  - ticker: "EVN.AX"
+    name: "Evolution Mining"
+    exchange: "ASX"
+    primary_commodity: "gold"
+    secondary_commodities: ["copper"]
+    etf_memberships: []
+    domicile: "AU"
+
+  # ── Iron Ore ─────────────────────────────────────────────────────────────────
+  - ticker: "BHP.AX"
+    name: "BHP Group"
+    exchange: "ASX"
+    primary_commodity: "iron_ore"
+    secondary_commodities: ["copper", "coal", "nickel"]
+    etf_memberships: ["PICK", "XME"]
+    domicile: "AU"
+
+  - ticker: "RIO.AX"
+    name: "Rio Tinto"
+    exchange: "ASX"
+    primary_commodity: "iron_ore"
+    secondary_commodities: ["copper", "aluminium", "lithium"]
+    etf_memberships: ["PICK", "XME"]
+    domicile: "AU"
+
+  - ticker: "FMG.AX"
+    name: "Fortescue"
+    exchange: "ASX"
+    primary_commodity: "iron_ore"
+    secondary_commodities: []
+    etf_memberships: ["PICK"]
+    domicile: "AU"
+
+  # ── Zinc / Lead ──────────────────────────────────────────────────────────────
+  - ticker: "HBM.TO"
+    name: "Hudbay Minerals"
+    exchange: "TSX"
+    primary_commodity: "copper"
+    secondary_commodities: ["zinc", "gold", "silver"]
+    etf_memberships: ["PICK"]
+    domicile: "CA"
+
+  - ticker: "ZAG.TO"
+    name: "Zinc One Resources (placeholder)"
+    exchange: "TSX"
+    primary_commodity: "zinc"
+    secondary_commodities: []
+    etf_memberships: []
+    domicile: "CA"
+
+  # ── Nickel ───────────────────────────────────────────────────────────────────
+  - ticker: "VALE"
+    name: "Vale"
+    exchange: "NYSE"
+    primary_commodity: "iron_ore"
+    secondary_commodities: ["nickel", "copper", "cobalt"]
+    etf_memberships: ["PICK", "XME"]
+    domicile: "BR"
+
+  - ticker: "NIC.AX"
+    name: "Nickel Industries"
+    exchange: "ASX"
+    primary_commodity: "nickel"
+    secondary_commodities: []
+    etf_memberships: []
+    domicile: "AU"
+
+  # ── Silver ──────────────────────────────────────────────────────────────────
+  - ticker: "PAAS"
+    name: "Pan American Silver"
+    exchange: "NASDAQ"
+    primary_commodity: "silver"
+    secondary_commodities: ["gold", "zinc", "copper"]
+    etf_memberships: ["PICK", "SIL"]
+    domicile: "CA"
+
+  - ticker: "AG"
+    name: "First Majestic Silver"
+    exchange: "NYSE"
+    primary_commodity: "silver"
+    secondary_commodities: ["gold"]
+    etf_memberships: ["SIL"]
+    domicile: "CA"
+
+  # ── Diversified / Multi-commodity ────────────────────────────────────────────
+  - ticker: "GLEN.L"
+    name: "Glencore"
+    exchange: "LSE"
+    primary_commodity: "copper"
+    secondary_commodities: ["coal", "nickel", "zinc", "cobalt"]
+    etf_memberships: ["PICK", "XME"]
+    domicile: "CH"
+
+  - ticker: "AAL.L"
+    name: "Anglo American"
+    exchange: "LSE"
+    primary_commodity: "copper"
+    secondary_commodities: ["iron_ore", "nickel", "platinum", "diamonds"]
+    etf_memberships: ["PICK"]
+    domicile: "GB"
+
+  - ticker: "S32.AX"
+    name: "South32"
+    exchange: "ASX"
+    primary_commodity: "aluminium"
+    secondary_commodities: ["copper", "zinc", "nickel", "manganese"]
+    etf_memberships: ["PICK"]
+    domicile: "AU"
+
+  # ── Lithium ──────────────────────────────────────────────────────────────────
+  - ticker: "ALB"
+    name: "Albemarle"
+    exchange: "NYSE"
+    primary_commodity: "lithium"
+    secondary_commodities: []
+    etf_memberships: ["PICK", "LIT"]
+    domicile: "US"
+
+  - ticker: "SQM"
+    name: "Sociedad Quimica y Minera"
+    exchange: "NYSE"
+    primary_commodity: "lithium"
+    secondary_commodities: ["potassium", "iodine"]
+    etf_memberships: ["PICK", "LIT"]
+    domicile: "CL"
+
+  - ticker: "PLS.AX"
+    name: "Pilbara Minerals"
+    exchange: "ASX"
+    primary_commodity: "lithium"
+    secondary_commodities: []
+    etf_memberships: ["LIT"]
+    domicile: "AU"
+
+  - ticker: "MIN.AX"
+    name: "Mineral Resources"
+    exchange: "ASX"
+    primary_commodity: "lithium"
+    secondary_commodities: ["iron_ore"]
+    etf_memberships: []
+    domicile: "AU"
+
+  # ── Platinum Group Metals ────────────────────────────────────────────────────
+  - ticker: "ANG.JO"
+    name: "AngloGold Ashanti"
+    exchange: "JSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["silver"]
+    etf_memberships: ["GDX", "GDXJ"]
+    domicile: "ZA"
+
+  - ticker: "SBSW"
+    name: "Sibanye Stillwater"
+    exchange: "NYSE"
+    primary_commodity: "gold"
+    secondary_commodities: ["platinum", "palladium", "rhodium"]
+    etf_memberships: ["PICK", "PALL"]
+    domicile: "ZA"

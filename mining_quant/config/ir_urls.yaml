@@ -1,0 +1,270 @@
+# Annual report IR page URLs and PDF patterns for the mining universe.
+#
+# Fields
+# ------
+# ticker            : matches universe.yaml
+# name              : full company name
+# ir_url            : investor relations landing page (used as reference / fallback)
+# annual_report_pdf : direct URL to the latest annual report PDF (update each year)
+#                     use {year} placeholder where applicable (e.g. 2024)
+# report_type       : 10-K (US), AIF (Canada), Annual Report (AU/UK)
+# sec_cik           : SEC CIK number for EDGAR integration (US filers only)
+# sedar_id          : SEDAR profile ID (Canadian filers only)
+# asx_code          : ASX ticker for Australian filers
+# notes             : any special instructions for PDF extraction
+
+ir_entries:
+
+  # ── Copper ──────────────────────────────────────────────────────────────────
+  - ticker: "FCX"
+    name: "Freeport-McMoRan Inc."
+    ir_url: "https://fcx.com/investors"
+    annual_report_pdf: "https://www.fcx.com/sites/default/files/documents/{year}-annual-report.pdf"
+    report_type: "10-K"
+    sec_cik: "0000831259"
+    notes: "AISC reconciliation in 'Consolidated Results' section; co-product note in reserves appendix"
+
+  - ticker: "SCCO"
+    name: "Southern Copper Corporation"
+    ir_url: "https://www.southerncopper.com/en/investors/"
+    annual_report_pdf: ""  # download manually from IR page; also available on SEC EDGAR
+    report_type: "20-F"
+    sec_cik: "0001001316"
+    notes: "Reports in USD/lb; AISC in Operations section; reserves in separate appendix"
+
+  - ticker: "IVN.TO"
+    name: "Ivanhoe Mines Ltd."
+    ir_url: "https://www.ivanhoemines.com/investors/"
+    annual_report_pdf: ""
+    report_type: "AIF"
+    sedar_id: "ivanhoemines"
+    notes: "Separate production reports per mine (Kamoa-Kakula, Platreef, Kipushi); co-product accounting used"
+
+  - ticker: "LUN.TO"
+    name: "Lundin Mining Corporation"
+    ir_url: "https://www.lundinmining.com/investors/"
+    annual_report_pdf: ""
+    report_type: "AIF"
+    sedar_id: "lundinmining"
+    notes: "AISC by mine in Annual Report; by-product credits for zinc/gold; multiple currency cost bases"
+
+  - ticker: "TECK-B.TO"
+    name: "Teck Resources Limited"
+    ir_url: "https://www.teck.com/investors/"
+    annual_report_pdf: ""
+    report_type: "AIF"
+    sedar_id: "teckresources"
+    notes: "Steelmaking coal segment reports differently; focus on copper and zinc AISC"
+
+  - ticker: "ERO"
+    name: "Ero Copper Corp."
+    ir_url: "https://www.erocopper.com/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0001709006"
+    notes: "BRL-denominated costs; AISC conversion table in report; relatively simple single-commodity"
+
+  - ticker: "HBM.TO"
+    name: "Hudbay Minerals Inc."
+    ir_url: "https://www.hudbayminerals.com/investors/"
+    annual_report_pdf: ""
+    report_type: "AIF"
+    sedar_id: "hudbayminerals"
+    notes: "Co-product accounting for copper-gold-silver-zinc; per-mine AISC in operations section"
+
+  # ── Gold ────────────────────────────────────────────────────────────────────
+  - ticker: "NEM"
+    name: "Newmont Corporation"
+    ir_url: "https://www.newmont.com/en/investors/"
+    annual_report_pdf: ""
+    report_type: "10-K"
+    sec_cik: "0001164180"
+    notes: "Largest gold miner; AISC table by segment and consolidated; WGC-compliant reconciliation"
+
+  - ticker: "GOLD"
+    name: "Barrick Gold Corporation"
+    ir_url: "https://www.barrick.com/english/investors/"
+    annual_report_pdf: "https://www.barrick.com/files/annual-reports/{year}-annual-report.pdf"
+    report_type: "40-F"
+    sec_cik: "0000756502"
+    notes: "WGC-compliant AISC; per-mine data in segment review; separate copper AISC for Lumwana/Jabal Sayid"
+
+  - ticker: "AEM"
+    name: "Agnico Eagle Mines Limited"
+    ir_url: "https://www.agnicoeagle.com/English/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0000002582"
+    notes: "Very clean AISC disclosure; per-mine table standard; minimal by-product complexity"
+
+  - ticker: "WPM"
+    name: "Wheaton Precious Metals Corp."
+    ir_url: "https://www.wheatonpreciousmetals.com/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0001289308"
+    notes: "STREAMING — no operational AISC. Extract: stream cost per oz/GEO, attributable production, contractual obligations, NAV-relevant stream details"
+
+  - ticker: "KGC"
+    name: "Kinross Gold Corporation"
+    ir_url: "https://www.kinross.com/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0000019272"
+    notes: "WGC-compliant AISC; operations in Russia now divested; check for updated asset base in most recent report"
+
+  - ticker: "FNV"
+    name: "Franco-Nevada Corporation"
+    ir_url: "https://www.franco-nevada.com/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0001401708"
+    notes: "STREAMING — no operational AISC. Extract: GEO production, royalty/stream revenue breakdown, counterparty list"
+
+  - ticker: "NST.AX"
+    name: "Northern Star Resources Ltd."
+    ir_url: "https://www.northernstar.com.au/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "NST"
+    notes: "AUD-denominated; WGC AISC; reports in AUD/oz; convert to USD/oz using annual average FX"
+
+  - ticker: "EVN.AX"
+    name: "Evolution Mining Ltd."
+    ir_url: "https://www.evolutionmining.com.au/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "EVN"
+    notes: "AUD-denominated; by-product copper credits; per-mine AISC in operations review"
+
+  # ── Iron Ore ─────────────────────────────────────────────────────────────────
+  - ticker: "BHP.AX"
+    name: "BHP Group Limited"
+    ir_url: "https://www.bhp.com/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report (20-F for US)"
+    asx_code: "BHP"
+    notes: "Diversified; extract iron ore, copper, and coal unit costs separately. Cost reported as C1 cash cost + sustaining. C1 ≠ AISC — conversion required."
+
+  - ticker: "RIO.AX"
+    name: "Rio Tinto Limited"
+    ir_url: "https://www.riotinto.com/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report (20-F for US)"
+    asx_code: "RIO"
+    notes: "Diversified; iron ore unit cost in USD/t; copper AISC in Kennecott section; aluminium unit cost in Aluminium segment"
+
+  - ticker: "FMG.AX"
+    name: "Fortescue Ltd."
+    ir_url: "https://www.fmgl.com.au/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "FMG"
+    notes: "Pure iron ore; C1 cash cost in USD/wet metric tonne; ore grade and moisture adjustments in notes"
+
+  - ticker: "VALE"
+    name: "Vale S.A."
+    ir_url: "https://www.vale.com/en/investors/"
+    annual_report_pdf: ""
+    report_type: "20-F"
+    sec_cik: "0001090332"
+    notes: "Brazilian; iron ore C1 in USD/t; nickel operations also have AISC equivalent. Complex multi-segment report."
+
+  # ── Nickel ───────────────────────────────────────────────────────────────────
+  - ticker: "NIC.AX"
+    name: "Nickel Industries Limited"
+    ir_url: "https://www.nickelindustries.com.au/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "NIC"
+    notes: "Indonesian nickel operations; RKEF process cost structure different from sulphide miners; AUD costs"
+
+  # ── Silver ──────────────────────────────────────────────────────────────────
+  - ticker: "PAAS"
+    name: "Pan American Silver Corp."
+    ir_url: "https://www.panamericansilver.com/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0001011653"
+    notes: "Complex by-product structure (gold, zinc, copper credits); per-mine AISC important; some mines are gold-primary"
+
+  - ticker: "AG"
+    name: "First Majestic Silver Corp."
+    ir_url: "https://www.firstmajestic.com/investors/"
+    annual_report_pdf: ""
+    report_type: "40-F"
+    sec_cik: "0001341235"
+    notes: "Primary silver miner; by-product gold credits; relatively clean AISC disclosure"
+
+  # ── Diversified ──────────────────────────────────────────────────────────────
+  - ticker: "GLEN.L"
+    name: "Glencore plc"
+    ir_url: "https://www.glencore.com/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report (UK)"
+    notes: "Complex diversified; extract copper AISC from Industrial Metals segment; coal unit cost separate; multiple currencies"
+
+  - ticker: "AAL.L"
+    name: "Anglo American plc"
+    ir_url: "https://www.angloamerican.com/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report (UK)"
+    notes: "Highly diversified; copper unit cost in Copper segment; PGM unit cost in PGMs segment; iron ore unit cost in Kumba segment"
+
+  - ticker: "S32.AX"
+    name: "South32 Limited"
+    ir_url: "https://www.south32.net/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "S32"
+    notes: "Diversified; per-operation unit cost in operations review; aluminium, alumina, zinc, nickel, coal each reported separately"
+
+  # ── Lithium ──────────────────────────────────────────────────────────────────
+  - ticker: "ALB"
+    name: "Albemarle Corporation"
+    ir_url: "https://investors.albemarle.com/"
+    annual_report_pdf: ""
+    report_type: "10-K"
+    sec_cik: "0000915779"
+    notes: "Lithium chemical costs reported; not a traditional AISC structure. Extract: lithium conversion cost, realised price net of royalties, LCE production"
+
+  - ticker: "SQM"
+    name: "Sociedad Quimica y Minera de Chile S.A."
+    ir_url: "https://www.sqm.com/en/inversionistas/"
+    annual_report_pdf: ""
+    report_type: "20-F"
+    sec_cik: "0000906709"
+    notes: "Chilean lithium and potassium; cost of goods sold + conversion; CORFO royalty payments material; separate Atacama extraction cost"
+
+  - ticker: "PLS.AX"
+    name: "Pilbara Minerals Ltd."
+    ir_url: "https://www.pilbaraminerals.com.au/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "PLS"
+    notes: "Hard-rock spodumene concentrate; cost per dry metric tonne of concentrate (SC6 equivalent); simple single-mine structure"
+
+  - ticker: "MIN.AX"
+    name: "Mineral Resources Limited"
+    ir_url: "https://www.mineralresources.com.au/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report"
+    asx_code: "MIN"
+    notes: "Mining services + lithium + iron ore; extract lithium AISC separately; crushing services revenue should be excluded from mining cost basis"
+
+  # ── Platinum Group Metals / Gold (South Africa) ──────────────────────────────
+  - ticker: "ANG.JO"
+    name: "AngloGold Ashanti plc"
+    ir_url: "https://www.anglogoldashanti.com/investors/"
+    annual_report_pdf: ""
+    report_type: "Annual Report (20-F for US)"
+    sec_cik: "0001185385"
+    notes: "WGC-compliant AISC; per-mine breakdowns by region (Africa, Americas, Australia); ZAR/USD conversion important for SA mines"
+
+  - ticker: "SBSW"
+    name: "Sibanye Stillwater Limited"
+    ir_url: "https://www.sibanyestillwater.com/investors/"
+    annual_report_pdf: ""
+    report_type: "20-F"
+    sec_cik: "0001618459"
+    notes: "Gold + PGMs; separate AISC for gold operations vs. PGM operations; 2E PGM basket price matters for AISC calculation; high ZAR cost exposure"

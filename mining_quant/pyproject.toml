@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mining_quant"
+version = "0.1.0"
+description = "Mining Quantamental Investment System"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pyarrow>=15.0",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "yfinance>=0.2.38",
+    "fredapi>=0.5",
+    "requests>=2.31",
+    "tabulate>=0.9",
+    "scikit-learn>=1.4",
+    "sqlalchemy>=2.0",
+    "apscheduler>=3.10",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "mypy>=1.9",
+    "types-PyYAML",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=mining_quant --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src"]
