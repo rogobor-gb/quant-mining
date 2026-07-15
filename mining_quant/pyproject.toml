@@ -30,6 +30,9 @@ dev = [
     "pytest-cov>=5.0",
     "mypy>=1.9",
     "types-PyYAML",
+    "ruff>=0.6",
+    "black>=24.0",
+    "pre-commit>=3.7",
 ]
 
 [tool.setuptools.packages.find]
@@ -45,3 +48,14 @@ addopts = "--cov=mining_quant --cov-report=term-missing"
 
 [tool.coverage.run]
 source = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
