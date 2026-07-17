@@ -2,8 +2,12 @@
 .DS_Store
 ._*
 
-# Local planning docs (not for publication)
+# Local planning docs / personal artifacts (not for publication)
 PRE_PUBLICATION_PLAN.md
+FIRST_STEPS_GUIDE.md
+FIRST_STEPS_GUIDE.html
+FIRST_STEPS_GUIDE_files/
+mining_quant/20260530-POSTBRIEFING.md
 
 # Editors / IDE
 .vscode/
