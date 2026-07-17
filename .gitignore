@@ -10,6 +10,7 @@ PRE_PUBLICATION_PLAN.md
 .idea/
 *.swp
 .claude/
+mine.code-workspace
 
 # Secrets
 .env
