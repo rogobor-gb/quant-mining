@@ -2,6 +2,9 @@
 .DS_Store
 ._*
 
+# Local planning docs (not for publication)
+PRE_PUBLICATION_PLAN.md
+
 # Editors / IDE
 .vscode/
 .idea/
